@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigation Buttons</title>
+  <style>
+    .nav-buttons {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: Arial, sans-serif;
+      z-index: 1000;
+    }
+    .nav-buttons button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #007BFF;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+    .nav-buttons button:hover {
+      background-color: #0056b3;
+    }
+    #topBtn { display: none; }
+    body { height: 2000px; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="nav-buttons">
+    <button onclick="history.back()">⬅ Back</button>
+    <button onclick="window.location.href='index.html'">🏠 Home</button>
+    <button id="topBtn" onclick="scrollToTop()">⬆ Top</button>
+    <button onclick="scrollToBottom()">⬇ Bottom</button>
+  </div>
+  <script>
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => {
+      if (document.documentElement.scrollTop > 200 || document.body.scrollTop > 200) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    });
+    function scrollToTop() {
+      document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+      document.body.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function scrollToBottom() {
+      const scrollHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      document.documentElement.scrollTo({ top: scrollHeight, behavior: 'smooth' });
+      document.body.scrollTo({ top: scrollHeight, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
